@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Costa Rica Credit Card Overview</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1c2e;
+    --paper: #fafafc;
+    --surface: #ffffff;
+    --border: #e6e6ee;
+    --border-strong: #d2d2de;
+    --muted: #6e7087;
+    --body-text: #494b60;
+    --accent: #4f46e5;
+    --accent-soft: #eef0ff;
+    --cash: #0d9466;  --cash-soft: #e8f7f0;
+    --miles: #7c3aed; --miles-soft: #f3edfd;
+    --disc: #d97706;  --disc-soft: #fdf3e3;
+    --pts: #0369a1;   --pts-soft: #e7f4fb;
+    --pick: #be185d;
+    --good: #0d9466; --mid: #d97706; --bad: #b91c1c;
+    --win-bg: #e8f7f0;
+    --shadow: 0 6px 24px rgba(26,28,46,.08);
+    --radius: 14px;
+  }
+  [data-theme="dark"] {
+    --ink: #ecedf5;
+    --paper: #101118;
+    --surface: #181a24;
+    --border: #272a38;
+    --border-strong: #353949;
+    --muted: #9092a8;
+    --body-text: #b8bacb;
+    --accent: #8b85f7;
+    --accent-soft: #232246;
+    --cash: #3ddba0;  --cash-soft: #11302a;
+    --miles: #b699f8; --miles-soft: #281f42;
+    --disc: #f0a64a;  --disc-soft: #332512;
+    --pts: #5cb8e8;   --pts-soft: #122b3a;
+    --pick: #f472b6;
+    --good: #3ddba0; --mid: #f0a64a; --bad: #f87171;
+    --win-bg: #11302a;
+    --shadow: 0 6px 24px rgba(0,0,0,.4);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    padding-bottom: 90px;
+    transition: background .25s, color .25s;
+  }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+  /* ── Header ── */
+  header { padding: 36px 0 22px; }
+  .head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 10px;
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(24px, 5vw, 34px);
+    font-weight: 700; letter-spacing: -0.02em; line-height: 1.12;
+  }
+  .sub { color: var(--muted); margin-top: 8px; max-width: 600px; font-size: 13.5px; }
+  .theme-btn {
+    flex-shrink: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 8px 14px;
+    font-size: 13px; cursor: pointer;
+    color: var(--ink);
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+    transition: background .25s, color .25s, border-color .25s;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+
+  /* ── Spend calculator ── */
+  .calc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-top: 18px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px;
+    transition: background .25s, border-color .25s;
+  }
+  .calc-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13.5px; font-weight: 600;
+  }
+  .calc-label small { display: block; font-family: 'Inter'; font-weight: 400; font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .calc-controls { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 220px; }
+  input[type=range] {
+    flex: 1; accent-color: var(--accent); height: 4px; cursor: pointer; min-width: 120px;
+  }
+  .calc-value {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 17px; font-weight: 500; color: var(--accent);
+    min-width: 86px; text-align: right; white-space: nowrap;
+  }
+  .calc-mix {
+    width: 100%;
+    font-size: 11px; color: var(--muted); line-height: 1.5;
+  }
+
+  /* ── Legend ── */
+  .legend { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .legend-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 600;
+    padding: 4px 11px; border-radius: 100px;
+  }
+  .lc-cash { background: var(--cash-soft); color: var(--cash); }
+  .lc-miles { background: var(--miles-soft); color: var(--miles); }
+  .lc-pts { background: var(--pts-soft); color: var(--pts); }
+  .lc-disc { background: var(--disc-soft); color: var(--disc); }
+
+  /* ── Tabs ── */
+  nav.tabs {
+    display: flex; gap: 2px;
+    border-bottom: 2px solid var(--border);
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    position: sticky; top: 0;
+    background: var(--paper); z-index: 30;
+    transition: background .25s;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: 12px 16px;
+    border: none; background: none; cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13.5px; font-weight: 600;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px; white-space: nowrap;
+    transition: color .15s;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  section.panel { display: none; padding: 24px 0 10px; }
+  section.panel.active { display: block; }
+  .panel-intro { color: var(--muted); font-size: 13px; margin-bottom: 20px; max-width: 720px; }
+  .panel-intro b { color: var(--ink); }
+
+  /* ── How it works strip ── */
+  .how-it-works {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px; margin: 8px 0 26px;
+  }
+  .hiw { border-radius: var(--radius); padding: 14px 16px; font-size: 12.5px; line-height: 1.55; color: var(--body-text); }
+  .hiw b { display: block; font-size: 13px; margin-bottom: 3px; }
+  .hiw-cash { background: var(--cash-soft); } .hiw-cash b { color: var(--cash); }
+  .hiw-miles { background: var(--miles-soft); } .hiw-miles b { color: var(--miles); }
+  .hiw-pts { background: var(--pts-soft); } .hiw-pts b { color: var(--pts); }
+  .hiw-disc { background: var(--disc-soft); } .hiw-disc b { color: var(--disc); }
+
+  /* ── Cards ── */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    position: relative;
+    display: flex; flex-direction: column;
+    transition: box-shadow .2s, border-color .2s, background .25s;
+  }
+  .card:hover { box-shadow: var(--shadow); }
+  .card.is-pick { border-color: var(--pick); }
+  .pick-ribbon {
+    position: absolute; top: -1px; right: 14px;
+    background: var(--pick); color: #fff;
+    font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 0 0 7px 7px;
+  }
+  [data-theme="dark"] .pick-ribbon { color: #2a0418; }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 4px; }
+  .bank-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 2px;
+  }
+  .card-name { font-family: 'Space Grotesk', sans-serif; font-size: 17.5px; font-weight: 600; line-height: 1.25; }
+  .net { font-size: 10px; font-weight: 600; color: var(--muted); border: 1px solid var(--border-strong); border-radius: 5px; padding: 2px 7px; white-space: nowrap; }
+  .type-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 12px; }
+  .tchip { font-size: 10.5px; font-weight: 700; padding: 2.5px 9px; border-radius: 100px; }
+  .t-cash { background: var(--cash-soft); color: var(--cash); }
+  .t-miles { background: var(--miles-soft); color: var(--miles); }
+  .t-pts { background: var(--pts-soft); color: var(--pts); }
+  .t-disc { background: var(--disc-soft); color: var(--disc); }
+
+  .headline {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px; font-weight: 500;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 12px; margin-bottom: 10px; line-height: 1.5;
+    transition: background .25s;
+  }
+
+  /* value chip */
+  .value-box {
+    border-radius: 9px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    font-size: 12px; line-height: 1.45;
+  }
+  .value-box .v-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 16px; font-weight: 500;
+  }
+  .v-cash { background: var(--cash-soft); color: var(--cash); }
+  .v-units { background: var(--miles-soft); color: var(--miles); }
+  .v-pts { background: var(--pts-soft); color: var(--pts); }
+  .v-na { background: var(--disc-soft); color: var(--disc); }
+  .value-box small { display: block; opacity: .85; font-size: 11px; margin-top: 1px; }
+
+  ul.points { list-style: none; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  ul.points li {
+    font-size: 12.5px; color: var(--body-text); line-height: 1.45;
+    padding-left: 14px; position: relative;
+  }
+  ul.points li::before { content: ''; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--border-strong); }
+  ul.points li.warn::before { background: var(--disc); }
+  ul.points li b { color: var(--ink); }
+  .card-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+  }
+  .more-link { font-size: 12px; font-weight: 600; color: var(--accent); text-decoration: none; }
+  .more-link:hover { text-decoration: underline; }
+  .cmp-toggle { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--muted); cursor: pointer; user-select: none; }
+  .cmp-toggle input { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+
+  /* ── Overview picks ── */
+  .picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 30px; }
+  .pick-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--pick);
+    border-radius: var(--radius);
+    padding: 18px;
+    transition: background .25s;
+  }
+  .pick-rank { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--pick); font-weight: 500; margin-bottom: 6px; }
+  .pick-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+  .pick-bank { font-size: 11.5px; color: var(--muted); margin-bottom: 9px; }
+  .pick-why { font-size: 12.5px; color: var(--body-text); line-height: 1.55; }
+  .pick-why b { color: var(--ink); }
+  .pick-value {
+    margin-top: 10px; font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px; color: var(--cash);
+  }
+  .pick-goto { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--accent); text-decoration: none; cursor: pointer; }
+
+  h2.sec { font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600; margin: 34px 0 6px; }
+  .sec-sub { color: var(--muted); font-size: 12.5px; margin-bottom: 16px; }
+
+  /* ── Know + Questions ── */
+  .know { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+  .know-item {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 15px 16px; font-size: 12.5px; line-height: 1.55; color: var(--body-text);
+    transition: background .25s;
+  }
+  .know-item b { display: block; color: var(--ink); font-size: 13px; margin-bottom: 3px; }
+
+  .questions { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; transition: background .25s; }
+  .q-item {
+    display: flex; gap: 12px; padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px; line-height: 1.5; color: var(--body-text);
+  }
+  .q-item:last-child { border-bottom: none; }
+  .q-num {
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+    color: var(--accent); font-weight: 500; flex-shrink: 0; padding-top: 1px;
+  }
+  .q-item b { color: var(--ink); }
+  .q-es { display: block; font-style: italic; color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+  /* ── Compare bar ── */
+  .cmp-bar {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: var(--ink); color: var(--paper);
+    padding: 12px 20px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    display: none; align-items: center; justify-content: space-between; gap: 12px;
+    z-index: 50;
+  }
+  [data-theme="dark"] .cmp-bar { background: #2b2e40; color: #ecedf5; }
+  .cmp-bar.visible { display: flex; }
+  .cmp-bar-info { font-size: 12.5px; }
+  .cmp-bar-info b { font-family: 'Space Grotesk', sans-serif; }
+  .cmp-hint { opacity: .6; }
+  .cmp-actions { display: flex; gap: 8px; }
+  .btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px; font-weight: 600;
+    padding: 8px 16px; border-radius: 9px;
+    border: none; cursor: pointer;
+  }
+  .btn-go { background: var(--accent); color: #fff; }
+  [data-theme="dark"] .btn-go { color: #101118; }
+  .btn-go:disabled { opacity: .35; cursor: not-allowed; }
+  .btn-clear { background: transparent; color: inherit; border: 1px solid rgba(128,128,150,.45); }
+
+  /* ── Modal / compare table ── */
+  .modal-back {
+    position: fixed; inset: 0; background: rgba(10,11,22,.6);
+    display: none; align-items: flex-start; justify-content: center;
+    padding: 30px 12px; z-index: 100; overflow-y: auto;
+  }
+  .modal-back.open { display: flex; }
+  .modal { background: var(--surface); border-radius: 16px; max-width: 1080px; width: 100%; padding: 22px; transition: background .25s; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .modal-head h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; }
+  .modal-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 14px; }
+  .close-x { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--muted); line-height: 1; padding: 4px; }
+  .cmp-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.cmp { border-collapse: collapse; width: 100%; }
+  table.cmp th, table.cmp td {
+    text-align: left; padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12.5px; vertical-align: top; line-height: 1.5;
+    min-width: 150px;
+  }
+  table.cmp th { font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: var(--ink); }
+  table.cmp td:first-child, table.cmp th:first-child {
+    font-weight: 600; color: var(--muted); font-size: 11px;
+    text-transform: uppercase; letter-spacing: .04em;
+    white-space: nowrap; min-width: 105px; width: 105px;
+    position: sticky; left: 0; background: var(--surface);
+    z-index: 2;
+  }
+  table.cmp thead th { border-bottom: 2px solid var(--border-strong); }
+  .cmp-card-bank { display: block; font-size: 10.5px; color: var(--muted); font-weight: 500; }
+  td.winner { background: var(--win-bg); border-radius: 6px; }
+  .verdict { font-weight: 700; font-size: 13px; display: inline-block; margin-right: 5px; }
+  .vd-good { color: var(--good); } .vd-mid { color: var(--mid); } .vd-bad { color: var(--bad); }
+  .cell-detail { display: block; font-size: 11.5px; color: var(--body-text); margin-top: 1px; }
+
+  footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted); line-height: 1.7; max-width: 820px; }
+
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .calc { padding: 14px; }
+    .calc-controls { width: 100%; }
+    .cmp-bar-info .cmp-hint { display: none; }
+    .modal-back { padding: 14px 6px; }
+    .modal { padding: 16px 12px; }
+    header { padding-top: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="head-row">
+      <div>
+        <div class="eyebrow">Guide · Updated June 2026</div>
+        <h1>Costa Rica Credit Card Overview</h1>
+        <p class="sub">What each major bank offers, built around choosing a first credit card with confidence. Verified against each bank's published information.</p>
+      </div>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
+    </div>
+
+    <div class="calc">
+      <div class="calc-label">Estimate your rewards<small>Drag to your expected monthly spend — every card updates</small></div>
+      <div class="calc-controls">
+        <input type="range" id="spendRange" min="200" max="1500" step="50" value="600" oninput="onSpend(this.value)">
+        <div class="calc-value" id="spendVal">$600/mo</div>
+      </div>
+      <div class="calc-mix">Estimates assume a typical mix: 30% dining · 35% shopping (in-person + online) · 10% entertainment · 25% groceries &amp; everyday. They're directional, not exact — actual earning depends on each bank's category definitions.</div>
+    </div>
+
+    <div class="legend">
+      <span class="legend-chip lc-cash">● Cashback</span>
+      <span class="legend-chip lc-miles">● Miles</span>
+      <span class="legend-chip lc-pts">● Points</span>
+      <span class="legend-chip lc-disc">● Discounts</span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+  <div id="panels"></div>
+
+  <footer>
+    <b>Notes:</b> Compiled from each bank's official site (June 2026). Earn rates, fees, bonuses and partner networks change frequently and vary by card tier and applicant profile — always confirm with the bank before applying. Reward estimates are simplified projections, not promises. Approval and limits are subject to each bank's credit analysis. Personal research guide, not financial advice.
+  </footer>
+</div>
+
+<!-- Compare bar -->
+<div class="cmp-bar" id="cmpBar">
+  <div class="cmp-bar-info"><b id="cmpCount">0</b> selected <span class="cmp-hint">(pick 2–5 cards, any bank)</span></div>
+  <div class="cmp-actions">
+    <button class="btn btn-clear" onclick="clearCompare()">Clear</button>
+    <button class="btn btn-go" id="cmpGo" onclick="openCompare()" disabled>Compare</button>
+  </div>
+</div>
+
+<!-- Compare modal -->
+<div class="modal-back" id="modalBack" onclick="if(event.target===this)closeCompare()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Side-by-side</h3>
+      <button class="close-x" onclick="closeCompare()">×</button>
+    </div>
+    <div class="modal-sub" id="modalSub"></div>
+    <div class="cmp-table-wrap" id="cmpTable"></div>
+  </div>
+</div>
+
+<script>
+/* ───────────── SPEND MODEL ─────────────
+   Mix: dining .30 · shopping .35 · entertainment .10 · groceries/everyday .25
+   Each card defines either:
+   - value: {kind:'cash', effRate, how}            → $/yr estimate
+   - value: {kind:'units', rate, unit, how, note}  → units/yr estimate
+   - value: {kind:'na', note}                      → no published value
+*/
+let SPEND = 600;
+
+const TYPES = {
+  cash:  { label: 'Cashback',  cls: 't-cash' },
+  miles: { label: 'Miles',     cls: 't-miles' },
+  pts:   { label: 'Points',    cls: 't-pts' },
+  disc:  { label: 'Discounts', cls: 't-disc' },
+};
+
+const CARDS = [
+  /* ── BAC ── */
+  {
+    id:'bac-economia', bank:'BAC Credomatic', bankId:'bac', name:'EconoMía', net:'Mastercard',
+    types:['cash'], pick:1,
+    headline:'4% cashback · supermarkets & health\n2% · restaurants, fast food, pet stores',
+    value:{ kind:'cash', effRate:0.011, how:'2% on the dining share + 4% on groceries' },
+    points:[
+      '<b>2% back on dining</b> — the strongest everyday restaurant rate among entry-level cards in CR',
+      'Launched May 2025 as a clásica-tier card: <b>no spending challenge ("reto"), no admin fees</b>',
+      'Redeem from ₡15,000 — as payment to the card, deposit to a BAC account, or travel via MiViaje',
+      'Monthly cashback cap of ₡22,000 (~$43) — not a constraint at normal spending',
+      'Apple Pay supported',
+    ],
+    url:'https://www.baccredomatic.com/es-cr/personas/tarjetas',
+    cmp:{ rewards:'4% supers/health · 2% restaurants & fast food', annual:['good','No admin fees (clásica tier)'], firstCard:['good','Entry-level, no spend challenge'], lounge:['bad','No'], wallet:['good','Apple Pay'], expiry:'Points: 2 rolling years' }
+  },
+  {
+    id:'bac-cashback-visa', bank:'BAC Credomatic', bankId:'bac', name:'CashBack Clásica Visa', net:'Visa',
+    types:['cash','disc'], pick:2,
+    headline:'1% cashback · restaurants, fast food, shops,\npharmacies, supermarkets · up to 10% extra at partners',
+    value:{ kind:'cash', effRate:0.008, how:'1% across her main categories (partner boosts not counted)' },
+    points:[
+      '1% back across the dining and shopping categories',
+      '<b>Up to 10% extra cashback</b> at BAC\'s affiliated merchant catalogue — worth checking which stores she already uses, this can quietly beat the EconoMía',
+      'Redeem from ₡15,000 via Banca en Línea (free); also redeemable through MiViaje',
+      'The Mastercard clásica plan was discontinued — BAC offers the <b>CashBack BIO Mastercard</b> (same 1% structure) instead',
+      'Apple Pay supported',
+    ],
+    url:'https://www.baccredomatic.com/es-cr/personas/tarjetas/destacadas/cashback-clasica-visa/visa/clasica',
+    cmp:{ rewards:'1% key categories · up to 10% at partner merchants', annual:['good','Entry tier'], firstCard:['good','Classic first-card option'], lounge:['bad','Paid entry only'], wallet:['good','Apple Pay'], expiry:'Points: 2 rolling years' }
+  },
+  {
+    id:'bac-millasplus-gold', bank:'BAC Credomatic', bankId:'bac', name:'Millas Plus Gold', net:'Mastercard',
+    types:['miles'], pick:3,
+    headline:'~1.25 miles per $1 · redeem for travel via MiViaje.cr',
+    value:{ kind:'units', rate:1.25, unit:'Millas Plus', how:'1.25 per $1 on all purchases',
+            note:'MiViaje portal miles — colón value per mile isn\'t published. Ask BAC: ¿cuánto vale una milla en un canje típico?' },
+    points:[
+      'BAC\'s own miles — redeem for flights, hotels and packages through <b>MiViaje.cr</b>',
+      '<b>Gold tier includes the BAC Lounge</b> at Juan Santamaría — rare at this level',
+      'Minimum redemption is just 1,000 miles',
+      'Miles expire every 2 rolling years — fine if she travels at least occasionally',
+      'These are travel-portal miles, not airline miles — for Avianca/Copa programs see ConnectMiles or Davivienda LifeMiles',
+    ],
+    warn:[3],
+    url:'https://www.baccredomatic.com/es-cr/personas/tarjetas/destacadas/millas-plus-gold-mastercardr/mastercard/dorada',
+    cmp:{ rewards:'~1.25 Millas Plus/$1 (MiViaje portal)', annual:['mid','Gold tier — confirm fee'], firstCard:['mid','Gold needs income verification'], lounge:['good','BAC Lounge SJO'], wallet:['good','Apple Pay'], expiry:'Miles: 2 rolling years' }
+  },
+  {
+    id:'bac-connectmiles', bank:'BAC Credomatic', bankId:'bac', name:'ConnectMiles Visa', net:'Visa',
+    types:['miles'],
+    headline:'Earns Copa Airlines ConnectMiles · welcome miles offers',
+    value:{ kind:'units', rate:1, unit:'ConnectMiles', how:'~1 per $1, varies by tier',
+            note:'Real airline miles — value depends on the flight you redeem. Earn rate per tier should be confirmed with BAC.' },
+    points:[
+      'Direct earning into <b>Copa Airlines\' ConnectMiles</b> — usable across Copa\'s network and Star Alliance',
+      'Copa connects SJO through its Panama hub across the Americas',
+      'Infinite tier adds two 25%-off flight certificates and lounge access — a later-stage card',
+      'Better suited as a second card once travel patterns are established',
+    ],
+    url:'https://www.baccredomatic.com/es-cr/personas/tarjetas/viajes/connectmiles-visa-infinite/visa/infinite',
+    cmp:{ rewards:'ConnectMiles (Copa) per $1, by tier', annual:['mid','Varies by tier'], firstCard:['bad','Travel cards skew premium'], lounge:['mid','Infinite tier only'], wallet:['good','Apple Pay'], expiry:'Per ConnectMiles rules' }
+  },
+
+  /* ── Davivienda ── */
+  {
+    id:'davi-davipuntos', bank:'Davivienda', bankId:'davivienda', name:'Davipuntos Clásica', net:'Visa / MC',
+    types:['pts','disc'], pick:4,
+    headline:'Davipuntos per purchase · redeem in catalogue & at partner shops',
+    value:{ kind:'na', note:'Davivienda doesn\'t publish the base earn rate or point value online. Before applying, ask: ¿cuántos Davipuntos gano por dólar y cuánto vale cada punto?' },
+    points:[
+      'Davivienda\'s entry loyalty program — points redeem for products, travel, or as payment at partner merchants',
+      '<b>100% digital application ("Tarjeta Móvil")</b> with biometric validation — one of the fastest approval paths in CR',
+      'No fees for extra payments or early cancellation',
+      'Access to Compras Davivienda (online mall) discounts',
+      'Davivienda\'s LifeMiles and United MileagePlus cards <b>require Gold tier or above</b> — the realistic first card here is Davipuntos',
+    ],
+    warn:[4],
+    url:'https://bienvenido.davivienda.cr/',
+    cmp:{ rewards:'Davipuntos catalogue — rate unpublished, ask', annual:['good','Entry tier'], firstCard:['good','Fast digital approval'], lounge:['bad','Premium tiers only'], wallet:['good','Apple Pay'], expiry:'Per Davipuntos rules' }
+  },
+  {
+    id:'davi-lifemiles', bank:'Davivienda', bankId:'davivienda', name:'Avianca LifeMiles (Gold+)', net:'Visa',
+    types:['miles'],
+    headline:'Earns Avianca LifeMiles · welcome bonus by tier',
+    value:{ kind:'units', rate:1, unit:'LifeMiles', how:'~1 per $1 at Gold tier (confirm)',
+            note:'Real airline miles in Avianca\'s program. A LifeMile is commonly valued around 1–1.5 US cents, but it depends entirely on the redemption.' },
+    points:[
+      'Real airline miles in <b>Avianca\'s LifeMiles</b> — among the most flexible programs in the region (Star Alliance)',
+      'Welcome bonuses scale by tier (Gold ~4,000 LM after an initial spend goal)',
+      '<b>Requires Gold tier or above in CR</b> — typically not a first card, but a strong upgrade in 1–2 years',
+      'Premium-tier lounge access requires $600/mo card spend in the prior 3 months, otherwise $32 per visit',
+    ],
+    warn:[2,3],
+    url:'https://bienvenido.davivienda.cr/',
+    cmp:{ rewards:'LifeMiles per $1 (Avianca / Star Alliance)', annual:['mid','Gold+ tiers'], firstCard:['bad','Gold tier minimum'], lounge:['mid','Premium tiers, spend condition'], wallet:['good','Apple Pay'], expiry:'Per LifeMiles rules' }
+  },
+  {
+    id:'davi-unimart', bank:'Davivienda', bankId:'davivienda', name:'Davivienda Unimart', net:'Visa',
+    types:['pts','disc'],
+    headline:'2.5 Davipuntos/$1 · supermarkets, restaurants, dept. stores\n1.25/$1 elsewhere',
+    value:{ kind:'units', rate:2.06, unit:'Davipuntos', how:'2.5/$1 on ~65% of the mix, 1.25 on the rest',
+            note:'Point value isn\'t published — points redeem in Davivienda\'s catalogue and at Unimart. Ask the colón value before assuming.' },
+    points:[
+      'Co-brand with Unimart.com — <b>boosted points on restaurants and department stores</b>, two core categories for her',
+      'Exclusive Unimart discounts plus shipping perks',
+      '"A Paguitos": 3–24 months interest-free at Unimart; 3–12 months at other merchants over ₡50,000',
+      'Most valuable if she actually shops at Unimart for electronics/home',
+      'Launched Nov 2024 — relatively new product',
+    ],
+    url:'https://www.unimart.com/pages/tarjeta-davivienda-unimart',
+    cmp:{ rewards:'2.5 pts/$1 supers, restaurants, dept stores · 1.25 rest', annual:['mid','Confirm at application'], firstCard:['mid','Retail co-brands approve more easily'], lounge:['bad','No'], wallet:['good','Apple Pay'], expiry:'Per Davipuntos rules' }
+  },
+
+  /* ── Promerica ── */
+  {
+    id:'pro-emerald', bank:'Banco Promerica', bankId:'promerica', name:'Emerald Visa Infinite', net:'Visa',
+    types:['miles'],
+    headline:'You choose: Travelers, Foodies or Shoppers\n4 miles/$1 in your category · 2/$1 essentials',
+    value:{ kind:'units', rate:1.45, unit:'millas', how:'"Foodies": 4/$1 dining + 2/$1 groceries share',
+            note:'Promerica program miles — redemption value not published. The structure is the best dining/shopping alignment in CR, but verify what a milla is worth.' },
+    points:[
+      'Unique in CR: <b>pick your rewards focus</b> — "Foodies" earns 4 miles/$1 at restaurants; "Shoppers" 4/$1 at department stores',
+      'On paper the best fit for a dining + shopping profile in the market',
+      'SJO VIP lounge plus international lounges',
+      '<b>Infinite tier = high income requirements</b> — the upgrade target, not the starting point',
+      'Club Promerica discounts apply across all their cards',
+    ],
+    warn:[3],
+    url:'https://www.promerica.fi.cr/personas/tarjetas-de-credito/',
+    cmp:{ rewards:'4 miles/$1 chosen category · 2/$1 essentials', annual:['bad','Infinite tier'], firstCard:['bad','Premium tier'], lounge:['good','SJO + international'], wallet:['good','Apple Pay'], expiry:'Per Promerica rules' }
+  },
+  {
+    id:'pro-premia-plus', bank:'Banco Promerica', bankId:'promerica', name:'Premia Plus', net:'Visa',
+    types:['cash','disc'],
+    headline:'Up to 5 Puntos Cash per ₡100 in a category you choose:\ngas, supermarkets, restaurants, or pharmacies',
+    value:{ kind:'na', note:'Puntos Cash work like cashback, but the exact colón value per punto and the base rate outside the boosted category aren\'t published. Ask: ¿cuánto vale un Punto Cash y cuál es la acumulación base?' },
+    points:[
+      '<b>Choose restaurants as the boosted category</b> and this becomes a strong dining card',
+      'Puntos Cash accumulate and redeem against spending — cashback-style',
+      'SJO VIP Lounge access included — unusual for a mid-tier card',
+      '⛽ The same card can boost gas instead — or see Premia Auto (3 pts/₡100 on fuel)',
+      '4 months 0% interest on vehicle maintenance purchases',
+    ],
+    url:'https://www.promerica.fi.cr/personas/tarjetas-de-credito/',
+    cmp:{ rewards:'Up to 5 Puntos Cash/₡100 in chosen category', annual:['mid','Platinum tier — confirm fee'], firstCard:['mid','Income verification applies'], lounge:['good','SJO'], wallet:['good','Apple Pay'], expiry:'Per Puntos Cash rules' }
+  },
+  {
+    id:'pro-connectmiles', bank:'Banco Promerica', bankId:'promerica', name:'ConnectMiles', net:'Visa',
+    types:['miles'],
+    headline:'3 miles/$1 Copa tickets · 2/$1 supers, restaurants, gas\n1/$1 elsewhere · 15,000-mile welcome bonus',
+    value:{ kind:'units', rate:1.43, unit:'ConnectMiles', how:'2/$1 dining & groceries share, 1/$1 the rest',
+            note:'Real Copa airline miles. Welcome bonus needs $4,000 spend in 90 days — at moderate spending that\'s a stretch.' },
+    points:[
+      'Earns <b>Copa ConnectMiles</b> with boosted everyday categories (2/$1 at restaurants is solid)',
+      'Welcome bonus: 15,000 miles after $4,000 in the first 90 days',
+      'SJO VIP lounge plus international lounges',
+      'Likely a premium-tier card; first-card approval is a stretch',
+    ],
+    warn:[1,3],
+    url:'https://www.promerica.fi.cr/personas/tarjetas-de-credito/',
+    cmp:{ rewards:'3/2/1 ConnectMiles per $1 by category', annual:['bad','Premium tier'], firstCard:['bad','Premium tier'], lounge:['good','SJO + international'], wallet:['good','Apple Pay'], expiry:'Per ConnectMiles rules' }
+  },
+
+  /* ── BCT ── */
+  {
+    id:'bct-classic', bank:'Banco BCT', bankId:'bct', name:'BCT Classic', net:'Visa',
+    types:['pts'],
+    headline:'1.25 Puntos BCT per $1 · supermarkets, food, pharmacies,\nclothing, shoes, department stores',
+    value:{ kind:'units', rate:0.81, unit:'Puntos BCT', how:'1.25/$1 on ~65% of the mix (her shopping & food categories)',
+            note:'Puntos BCT convert to Avianca LifeMiles — the conversion ratio isn\'t published. Ask: ¿a qué tasa se convierten los puntos a LifeMiles?' },
+    points:[
+      'Decent earn rate across <b>her exact shopping categories</b> (food, clothing, department stores)',
+      '<b>Puntos BCT convert to Avianca LifeMiles</b> — a quiet back-door into airline miles from an entry-level card',
+      '3, 6 or 12 months interest-free at affiliated merchants',
+      'BCT dining program: benefits at ~15 selected restaurants',
+      'Smaller relationship bank — approval without an existing BCT account may need more documentation',
+    ],
+    warn:[4],
+    url:'https://www.bancobct.com/personas/tarjetas/',
+    cmp:{ rewards:'1.25 pts/$1 shopping & food → LifeMiles', annual:['good','Entry tier'], firstCard:['mid','Relationship bank, more docs'], lounge:['mid','Gold tier and above'], wallet:['good','Digital wallets'], expiry:'Per Puntos BCT rules' }
+  },
+  {
+    id:'bct-cashback', bank:'Banco BCT', bankId:'bct', name:'BCT Cash Back', net:'Visa',
+    types:['cash'],
+    headline:'Cashback on purchases · VIP lounge access included',
+    value:{ kind:'na', note:'BCT doesn\'t publish this card\'s cashback rate online. First question at the branch: ¿qué porcentaje de cashback acumula y en cuáles categorías?' },
+    points:[
+      'BCT\'s cashback option — rate must be confirmed directly',
+      '<b>SJO VIP Lounge included even at this tier</b> (3 visits/year, cardholder + companion) — uncommon for a cashback card',
+      'Same installment plans (3/6/12 months 0%) and assistance plans as the rest of the lineup',
+      'Digital wallet support for contactless payments',
+    ],
+    url:'https://www.bancobct.com/personas/tarjetas/',
+    cmp:{ rewards:'Cashback — rate unpublished, ask', annual:['mid','Confirm at application'], firstCard:['mid','Relationship bank'], lounge:['good','SJO (3 visits/yr)'], wallet:['good','Digital wallets'], expiry:'—' }
+  },
+
+  /* ── BCR ── */
+  {
+    id:'bcr-visa', bank:'BCR · Banco de Costa Rica', bankId:'bcr', name:'BCR Visa / Mastercard', net:'Visa / MC',
+    types:['pts','disc'],
+    headline:'BCR Plus points → convert directly to cash in your account\nBoom BCR: instant discounts at partner merchants',
+    value:{ kind:'na', note:'BCR Plus points convert to colones in your account — effectively cashback — but the points-per-colón rate isn\'t published. Ask: ¿cuántos puntos gano por compra y a cuánto equivalen en colones?' },
+    points:[
+      '<b>BCR Plus</b>: points redeem at partner stores or <b>convert straight to colones in your account</b> via BCR Móvil',
+      '<b>Boom BCR</b>: instant percentage discounts at affiliated restaurants, clinics and stores',
+      'Current promos include 25% off at Spoon and up to 40% at Pizza Hut',
+      'Plan BCR 0%: installments of 3–12 months without interest',
+      'State bank: <b>the most accessible approval path</b> for first-time cardholders — the strongest fallback',
+    ],
+    url:'https://www.bancobcr.com/wps/portal/bcr/bancobcr/personas/tarjetas',
+    cmp:{ rewards:'BCR Plus points → cash; Boom instant discounts', annual:['good','Entry tiers available'], firstCard:['good','Most accessible approval'], lounge:['bad','No'], wallet:['good','E-wallet (5% promo)'], expiry:'Per BCR Plus rules' }
+  },
+
+  /* ── BN ── */
+  {
+    id:'bn-internacional', bank:'Banco Nacional', bankId:'bn', name:'BN Internacional', net:'Visa',
+    types:['pts','miles'],
+    headline:'1 point per $1 · convert to Avianca LifeMiles\nor redeem via BN Premios',
+    value:{ kind:'units', rate:1, unit:'BN Puntos', how:'1 per $1 on all purchases',
+            note:'Convertible to LifeMiles — the conversion ratio isn\'t published. Ask: ¿cuántos BN Puntos equivalen a una LifeMile?' },
+    points:[
+      'Positioned by BN as "the card for everyday life" — a simple, standard first card',
+      '<b>1 punto/$1 convertible to LifeMiles</b> — like BCT, a state-bank route into airline miles',
+      'BN Cero Interés: installment plans at affiliated merchants (min ₡50,000 / $100)',
+      'Richer BN Lealtad benefits apply at Platino tier and above',
+      'State bank: easy approval, broad coverage — solid backup option',
+    ],
+    url:'https://www.bncr.fi.cr/tarjeta-credito-internacional',
+    cmp:{ rewards:'1 pt/$1 → LifeMiles or BN Premios', annual:['good','Standard tier'], firstCard:['good','Accessible state bank'], lounge:['bad','No'], wallet:['good','Digital wallets'], expiry:'Per BN Lealtad rules' }
+  },
+];
+
+const BANKS = [
+  { id:'overview', label:'Overview' },
+  { id:'bac', label:'BAC', intro:'The largest card issuer in CR and the strongest overall ecosystem: CashBack and Millas Plus programs, the EconoMía card launched in 2025, ConnectMiles co-brands, broad merchant discounts, and full Apple Pay support. <b>An existing BAC account makes this the path of least resistance for a first card.</b>' },
+  { id:'davivienda', label:'Davivienda', intro:'Strong digital onboarding (100% in-app approval with biometrics) and a loyalty ladder from Davipuntos at entry level up to Avianca LifeMiles and United MileagePlus at Gold tier and above.' },
+  { id:'promerica', label:'Promerica', intro:'The most creative rewards lineup in CR — pick-your-own-category programs (Emerald, Premia Plus), Copa and Iberia co-brands, and unusually generous lounge access. Most of the interesting cards skew premium, though.' },
+  { id:'bct', label:'BCT', intro:'A smaller relationship bank with a clean points program. The quiet superpower: <b>Puntos BCT convert to Avianca LifeMiles</b>, and even the Cash Back tier gets SJO lounge visits.' },
+  { id:'bcr', label:'BCR', intro:'State bank with the most accessible approval for first-time cardholders. BCR Plus points convert directly into cash in your account, and Boom BCR gives instant merchant discounts.' },
+  { id:'bn', label:'Banco Nacional', intro:'The other state bank: simple products, easy approval, wide coverage. The BN Internacional card earns points convertible to LifeMiles — more interesting than it first looks.' },
+];
+
+const PICKS = [
+  { rank:'01 · Best overall first card', cardId:'bac-economia',
+    why:'<b>2% on dining</b> is the best everyday restaurant rate at entry level, an existing BAC account makes approval straightforward, there\'s no spending challenge, and cashback can land directly in a BAC account.' },
+  { rank:'02 · Best for shopping breadth', cardId:'bac-cashback-visa',
+    why:'1% across restaurants, shops, department stores and supermarkets, plus <b>up to 10% extra</b> at BAC\'s partner catalogue. If her favorite stores are in that catalogue, this can quietly beat the EconoMía.' },
+  { rank:'03 · Best if travel matters soon', cardId:'bac-millasplus-gold',
+    why:'Miles toward flights and hotels via MiViaje, <b>lounge access at SJO already at Gold tier</b>, and a low 1,000-mile redemption floor. Trade-off: portal miles, not airline miles, expiring in 2 rolling years.' },
+  { rank:'04 · Best non-BAC route', cardId:'davi-davipuntos',
+    why:'Davivienda\'s fully digital application is the fastest "yes" outside BAC. Davipuntos are modest, but the card builds credit history toward their <b>LifeMiles Gold</b> card in a year or two.' },
+];
+
+const KNOW = [
+  { t:'Pay the full balance, always', d:'CR credit card interest runs around 30%+ annually (near the legal cap). Paying "de contado" — the full statement balance by the due date — means the card costs nothing and the rewards are pure profit.' },
+  { t:'Fecha de corte vs. fecha de pago', d:'The corte (cut-off) closes the statement; the pago (due date) is ~15–20 days later. Purchases made right after the corte give the longest interest-free float.' },
+  { t:'Never take cash advances', d:'Retiros de efectivo accrue interest from day one at the highest rate, with no grace period. A credit card is for purchases only.' },
+  { t:'Colones vs. dollars', d:'Most CR cards bill USD purchases converted to colones at the bank\'s rate. For frequent online shopping in USD, ask each bank about dual-currency or USD-denominated cards.' },
+  { t:'The first card is a stepping stone', d:'Limits will be modest at first. Six to twelve months of on-time, full payments builds the history needed for premium cards (lounge access, airline miles, higher cashback).' },
+  { t:'Min. redemption thresholds', d:'Most programs require a floor before redeeming (₡15,000 in BAC cashback, 1,000 Millas Plus). At moderate spending this takes a few months — normal, not a red flag.' },
+];
+
+const QUESTIONS = [
+  { q:'<b>What is a point actually worth?</b> The single most important question for any points/miles card — banks rarely publish it.', es:'¿Cuánto vale un punto (o una milla) en colones al canjearlo?' },
+  { q:'<b>What\'s the annual fee, and can it be waived?</b> Many entry cards have none; some waive it with minimum usage.', es:'¿Cuál es la anualidad o cuota de manejo, y se puede exonerar?' },
+  { q:'<b>What\'s the interest rate and the corte/pago dates?</b> Knowing the dates is how you maximize the interest-free period.', es:'¿Cuál es la tasa de interés y cuáles son mis fechas de corte y de pago?' },
+  { q:'<b>How are USD online purchases billed?</b> The conversion rate used matters for frequent international shopping.', es:'¿Cómo se cobran las compras en dólares — a qué tipo de cambio se colonizan?' },
+  { q:'<b>Does this exact card work with Apple Pay?</b> Support can vary by card tier, not just by bank.', es:'¿Esta tarjeta específica se puede agregar a Apple Pay?' },
+  { q:'<b>What income does the tier require, and what limit would I start with?</b> Sets expectations and avoids applying for a tier that gets declined.', es:'¿Qué ingreso mínimo requiere esta tarjeta y con qué límite iniciaría?' },
+  { q:'<b>Do points expire, and what\'s the minimum to redeem?</b> Expiry windows (often 2 years) and floors vary by program.', es:'¿Los puntos vencen? ¿Cuál es el mínimo para redimir?' },
+];
+
+/* ───────────── helpers ───────────── */
+const fmt$ = n => '$' + Math.round(n).toLocaleString('en-US');
+const fmtU = n => Math.round(n).toLocaleString('en-US');
+
+function valueHtml(c){
+  const v = c.value;
+  if(!v) return '';
+  if(v.kind==='cash'){
+    const yr = SPEND*12*v.effRate;
+    return `<div class="value-box v-cash"><span class="v-num">≈ ${fmt$(yr)}/yr back</span> at $${SPEND}/mo<small>${v.how}</small></div>`;
+  }
+  if(v.kind==='units'){
+    const yr = SPEND*12*v.rate;
+    return `<div class="value-box v-units"><span class="v-num">≈ ${fmtU(yr)} ${v.unit}/yr</span> at $${SPEND}/mo<small>${v.how}${v.note?` · <i>${v.note}</i>`:''}</small></div>`;
+  }
+  return `<div class="value-box v-na"><b>Rate not published</b><small>${v.note}</small></div>`;
+}
+function valueCellText(c){
+  const v = c.value;
+  if(!v) return '—';
+  if(v.kind==='cash') return {win:SPEND*12*v.effRate, html:`<b>≈ ${fmt$(SPEND*12*v.effRate)}/yr</b><span class="cell-detail">${v.how}</span>`};
+  if(v.kind==='units') return {win:null, html:`≈ ${fmtU(SPEND*12*v.rate)} ${v.unit}/yr<span class="cell-detail">value depends on redemption</span>`};
+  return {win:null, html:`Not published<span class="cell-detail">ask the bank</span>`};
+}
+
+function chipHtml(t){ return `<span class="tchip ${TYPES[t].cls}">${TYPES[t].label}</span>`; }
+
+function cardHtml(c){
+  const pts = c.points.map((p,i)=>`<li${(c.warn||[]).includes(i)?' class="warn"':''}>${p}</li>`).join('');
+  return `<div class="card${c.pick?' is-pick':''}" id="card-${c.id}">
+    ${c.pick?`<div class="pick-ribbon">Top pick #${c.pick}</div>`:''}
+    <div class="card-top">
+      <div><div class="bank-label">${c.bank}</div><div class="card-name">${c.name}</div></div>
+      <span class="net">${c.net}</span>
+    </div>
+    <div class="type-chips">${c.types.map(chipHtml).join('')}</div>
+    <div class="headline">${c.headline.replace(/\n/g,'<br>')}</div>
+    <div class="value-slot" data-id="${c.id}">${valueHtml(c)}</div>
+    <ul class="points">${pts}</ul>
+    <div class="card-foot">
+      <a class="more-link" href="${c.url}" target="_blank" rel="noopener">More details ↗</a>
+      <label class="cmp-toggle"><input type="checkbox" data-id="${c.id}" onchange="toggleCompare(this)"> Compare</label>
+    </div>
+  </div>`;
+}
+
+function overviewHtml(){
+  const picks = PICKS.map(p=>{
+    const c = CARDS.find(x=>x.id===p.cardId);
+    return `<div class="pick-card">
+      <div class="pick-rank">${p.rank}</div>
+      <h3>${c.name}</h3>
+      <div class="pick-bank">${c.bank} · ${c.net}</div>
+      <div class="pick-why">${p.why}</div>
+      <div class="pick-value" data-pick="${c.id}">${pickValueText(c)}</div>
+      <a class="pick-goto" onclick="goToCard('${c.bankId}','${c.id}')">See full card →</a>
+    </div>`;
+  }).join('');
+
+  const know = KNOW.map(k=>`<div class="know-item"><b>${k.t}</b>${k.d}</div>`).join('');
+  const qs = QUESTIONS.map((q,i)=>`<div class="q-item"><span class="q-num">${String(i+1).padStart(2,'0')}</span><div>${q.q}<span class="q-es">"${q.es}"</span></div></div>`).join('');
+
+  return `
+    <p class="panel-intro">Four recommendations, how each reward type works, the essentials before a first application, and the exact questions to ask at the branch. Use <b>Compare</b> on any card to build a side-by-side table — it works across bank tabs.</p>
+
+    <div class="picks">${picks}</div>
+
+    <h2 class="sec">How each reward type works</h2>
+    <p class="sec-sub">Cards are tagged with these throughout the guide.</p>
+    <div class="how-it-works">
+      <div class="hiw hiw-cash"><b>Cashback</b>A % of spending comes back as money — applied to the card balance or deposited to an account. Transparent, no redemption skill needed. The safest first-card choice.</div>
+      <div class="hiw hiw-miles"><b>Miles</b>Airline miles (LifeMiles/Avianca, ConnectMiles/Copa) or bank travel miles (Millas Plus). More upside for travelers — watch expiry dates and redemption minimums.</div>
+      <div class="hiw hiw-pts"><b>Points</b>Bank loyalty points (Davipuntos, Puntos BCT, BCR Plus, BN Puntos) redeemed in catalogues, at partners, or as cash. Some quietly convert to airline miles — BCT and BN both convert to LifeMiles.</div>
+      <div class="hiw hiw-disc"><b>Discounts</b>Instant % off at partner merchants (BAC catalogue, Club Promerica, Boom BCR). Can beat cashback if the partners match where she actually eats and shops — check the catalogues first.</div>
+    </div>
+
+    <h2 class="sec">Worth knowing before the first card</h2>
+    <p class="sec-sub">The short version of what actually matters.</p>
+    <div class="know">${know}</div>
+
+    <h2 class="sec">Questions to ask at the branch</h2>
+    <p class="sec-sub">The information banks don't publish online — phrased and ready to use.</p>
+    <div class="questions">${qs}</div>
+  `;
+}
+function pickValueText(c){
+  const v = c.value;
+  if(v.kind==='cash') return `≈ ${fmt$(SPEND*12*v.effRate)}/yr back at $${SPEND}/mo`;
+  if(v.kind==='units') return `≈ ${fmtU(SPEND*12*v.rate)} ${v.unit}/yr at $${SPEND}/mo`;
+  return 'Earn rate not published — see questions below';
+}
+
+/* ───────────── tabs ───────────── */
+function buildTabs(){
+  const tabs = document.getElementById('tabs');
+  const panels = document.getElementById('panels');
+  BANKS.forEach((b,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'tab'+(i===0?' active':'');
+    btn.textContent = b.label;
+    btn.onclick = ()=>showPanel(b.id, btn);
+    tabs.appendChild(btn);
+
+    const sec = document.createElement('section');
+    sec.className = 'panel'+(i===0?' active':'');
+    sec.id = 'panel-'+b.id;
+    sec.innerHTML = b.id==='overview' ? overviewHtml() :
+      `<p class="panel-intro">${b.intro}</p>
+       <div class="grid">${CARDS.filter(c=>c.bankId===b.id).map(cardHtml).join('')}</div>`;
+    panels.appendChild(sec);
+  });
+}
+function showPanel(id, btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  else document.querySelectorAll('.tab')[BANKS.findIndex(b=>b.id===id)].classList.add('active');
+  document.getElementById('panel-'+id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  syncChecks();
+}
+function goToCard(bankId, cardId){
+  showPanel(bankId, null);
+  setTimeout(()=>{
+    const el = document.getElementById('card-'+cardId);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+  },150);
+}
+
+/* ───────────── spend ───────────── */
+function onSpend(v){
+  SPEND = +v;
+  document.getElementById('spendVal').textContent = '$'+SPEND+'/mo';
+  document.querySelectorAll('.value-slot').forEach(slot=>{
+    const c = CARDS.find(x=>x.id===slot.dataset.id);
+    slot.innerHTML = valueHtml(c);
+  });
+  document.querySelectorAll('[data-pick]').forEach(el=>{
+    const c = CARDS.find(x=>x.id===el.dataset.pick);
+    el.textContent = pickValueText(c);
+  });
+}
+
+/* ───────────── compare ───────────── */
+const selected = new Set();
+function toggleCompare(box){
+  const id = box.dataset.id;
+  if(box.checked){
+    if(selected.size>=5){ box.checked=false; return; }
+    selected.add(id);
+  } else selected.delete(id);
+  syncChecks(); updateBar();
+}
+function syncChecks(){
+  document.querySelectorAll('.cmp-toggle input').forEach(b=>b.checked=selected.has(b.dataset.id));
+}
+function updateBar(){
+  document.getElementById('cmpCount').textContent = selected.size;
+  document.getElementById('cmpGo').disabled = selected.size<2;
+  document.getElementById('cmpBar').classList.toggle('visible', selected.size>0);
+}
+function clearCompare(){ selected.clear(); syncChecks(); updateBar(); }
+
+const ROWS = [
+  ['Est. value','value'],['Rewards','rewards'],['Fee / tier','annual'],['First-card fit','firstCard'],
+  ['Lounge','lounge'],['Apple Pay / wallet','wallet'],['Expiry','expiry']
+];
+const VD = { good:'<span class="verdict vd-good">✓</span>', mid:'<span class="verdict vd-mid">~</span>', bad:'<span class="verdict vd-bad">✗</span>' };
+
+function openCompare(){
+  const cards = [...selected].map(id=>CARDS.find(c=>c.id===id));
+  let html = '<table class="cmp"><thead><tr><th></th>';
+  cards.forEach(c=>{ html += `<th>${c.name}<span class="cmp-card-bank">${c.bank}</span></th>`; });
+  html += '</tr></thead><tbody>';
+
+  ROWS.forEach(([label,key])=>{
+    html += `<tr><td>${label}</td>`;
+    if(key==='value'){
+      const cells = cards.map(c=>valueCellText(c));
+      const best = Math.max(...cells.map(x=>x.win??-1));
+      cells.forEach(x=>{
+        const isWin = x.win!==null && x.win===best && best>0 && cells.filter(y=>y.win===best).length===1;
+        html += `<td${isWin?' class="winner"':''}>${x.html}</td>`;
+      });
+    } else {
+      cards.forEach(c=>{
+        const cell = c.cmp[key];
+        if(Array.isArray(cell)) html += `<td>${VD[cell[0]]}${cell[1]}</td>`;
+        else html += `<td>${cell||'—'}</td>`;
+      });
+    }
+    html += '</tr>';
+  });
+  html += '</tbody></table>';
+  document.getElementById('cmpTable').innerHTML = html;
+  document.getElementById('modalSub').textContent =
+    `Estimated value at $${SPEND}/mo spend · ✓ good · ~ depends/confirm · ✗ not available. Dollar estimates only shown where rates are published; points/miles shown as units earned.`;
+  document.getElementById('modalBack').classList.add('open');
+}
+function closeCompare(){ document.getElementById('modalBack').classList.remove('open'); }
+
+/* ───────────── theme ───────────── */
+function toggleTheme(){
+  const root = document.documentElement;
+  const next = root.dataset.theme==='light' ? 'dark' : 'light';
+  root.dataset.theme = next;
+  document.getElementById('themeBtn').innerHTML = next==='light' ? '🌙 Dark' : '☀️ Light';
+}
+if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
+  document.documentElement.dataset.theme='dark';
+  document.addEventListener('DOMContentLoaded',()=>{ document.getElementById('themeBtn').innerHTML='☀️ Light'; });
+}
+
+buildTabs();
+</script>
+</body>
+</html>
